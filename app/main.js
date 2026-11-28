@@ -11,7 +11,7 @@ const state = {
   store: "All",
   minDiscount: 0,
   verdict: "All",
-  sort: "discount",
+  sort: "verdict",
 };
 
 const app = document.getElementById("app");

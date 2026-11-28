@@ -31,7 +31,7 @@ body {
 .site-header {
   background: var(--navy);
   color: #fff;
-  padding: 34px 0 26px;
+  padding: 22px 0 18px;
   border-bottom: 5px solid var(--amber);
 }
 
@@ -45,7 +45,7 @@ body {
 
 .site-header h1 {
   margin: 0;
-  font-size: 44px;
+  font-size: 38px;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
