@@ -11,7 +11,7 @@
 // grader's container):
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -36,5 +36,15 @@ mkdirSync(out, { recursive: true });
 copyTree(join(here, "app"), join(out, "app"));
 copyTree(join(here, "screenshots"), join(out, "screenshots"));
 
-writeFileSync(join(out, "dossier.json"), buildDossier(out, dossierOptions));
-console.log(`dossier written to ${join(out, "dossier.json")}`);
+const dossierPath = join(out, "dossier.json");
+writeFileSync(dossierPath, buildDossier(out, dossierOptions));
+
+// Verify the hand-in before reporting success: a corrupt or partial
+// dossier must fail the build loudly here, not at the scorer.
+const dossier = JSON.parse(readFileSync(dossierPath, "utf8"));
+if (!dossier || typeof dossier !== "object") throw new Error("dossier.json did not parse to an object");
+const shotDir = join(out, "screenshots");
+const shotCount = existsSync(shotDir)
+  ? readdirSync(shotDir).filter((f) => /\.(png|jpe?g)$/i.test(f)).length
+  : 0;
+console.log(`dossier written to ${dossierPath} (${statSync(dossierPath).size} bytes, ${shotCount} screenshots)`);
