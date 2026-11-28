@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beacon Deals — Real Black Friday deals, checked today</title>
+<meta name="description" content="A Black Friday deal finder with prices checked on 28 Nov 2026 at real stores, and an honest verdict on every deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">BLACK FRIDAY 2026 · NOV 27–30</p>
+    <h1>Beacon Deals</h1>
+    <p class="tagline">Real deals, checked today — with an honest verdict on every one.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="Find deals">
+    <label class="field search-field">
+      <span>Search</span>
+      <input id="f-search" type="search" placeholder="Try “OLED”, “headphones”, “mixer”…">
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <select id="f-category"></select>
+    </label>
+    <label class="field">
+      <span>Store</span>
+      <select id="f-store"></select>
+    </label>
+    <label class="field">
+      <span>Min. discount</span>
+      <select id="f-discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="30">30% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Verdict</span>
+      <select id="f-verdict">
+        <option value="All">Any verdict</option>
+        <option value="NEW LOW">New low</option>
+        <option value="STRONG DEAL">Strong deal</option>
+        <option value="ROUTINE SALE">Routine sale</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Sort by</span>
+      <select id="f-sort">
+        <option value="discount">Biggest discount</option>
+        <option value="verdict">Best verdict</option>
+        <option value="saving">Biggest saving ($)</option>
+        <option value="price">Lowest price</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="count" id="count"></p>
+  <div id="app"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>How this board works</h2>
+    <p>Every deal on this page was checked on <strong>28 Nov 2026</strong>. The sale price was
+    read in the named deals source for that store, which states when it checked. The
+    <strong>usual price</strong> is the store's list price. The verdict is the maker's own call:</p>
+    <ul>
+      <li><span class="verdict v-new">NEW LOW</span> — a named source says it is the lowest price yet.</li>
+      <li><span class="verdict v-strong">STRONG DEAL</span> — a deep cut: 30% or more off, or $300+ saved.</li>
+      <li><span class="verdict v-routine">ROUTINE SALE</span> — a smaller cut, or a price that returns every major sale.</li>
+    </ul>
+    <p>Prices move during Black Friday and stock runs out. The store page is the final word —
+    check it before you buy. This site takes no commission and shows no ads.</p>
+    <p class="fine">Beacon Deals — built for the make.fun Black Friday deal finder bounty, 2026.</p>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
